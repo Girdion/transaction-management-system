@@ -14,7 +14,7 @@ Begin after explicit approval of the planning documents. Every unchecked row bel
 | 7. Validation and exception handling | API-02 | Enforce request rules and consistent errors | API-01 | Bean Validation constraints, Jackson settings, and controller advice | Bad JSON, unexpected fields, wrong data types, invalid values, and unsupported content types map to the documented responses. Storage and unexpected failures map to safe 500 responses. |
 | 8. Backend testing | BT-01 | Test the CSV repository | CSV-02 | JUnit tests with temporary files | Cover sample loading, header-only data, exact headers, quoting, precision, initialization, missing/inaccessible/malformed files, append and reload, failed publication, and concurrent writes. |
 | 8. Backend testing | BT-02 | Test service rules and HTTP behavior | API-02, BT-01 | Service, MockMvc, and temporary-file integration tests | Verify repository calls and error propagation, both success responses, strict request rejection, and error envelopes. Assert enum membership or control the random choice. At least one real temporary-file test verifies POST followed by GET. |
-| 9. Frontend scaffolding | FE-01 | Initialize React, TypeScript, Vite, Tailwind, and test tooling | INIT-01, BT-02 | Frontend config, lockfile, and project entry point | A clean npm install from the lockfile builds. Vite renders the entry page and proxies the transaction path to the backend. |
+| 9. Frontend scaffolding | FE-01 | Initialize React, TypeScript, Vite, Tailwind, and test tooling | INIT-01, BE-01 | Frontend config, lockfile, and project entry point | A clean npm install from the lockfile builds. Vite renders the entry page and proxies the transaction path to the backend. |
 | 10. UI components | FE-02 | Build the dashboard, table, badges, and modal | FE-01 | Page and presentation components | All five columns display with the specified badge colors. The four inputs have correct types and labels. The layout works on small screens and modal focus, Escape, and keyboard submission work. |
 | 11. State management and API | FE-03 | Connect Fetch client, hook, and form | FE-02, API-02 | API service, shared types, and transaction hook | The frontend renders loading, empty, and error states, preserves form input on failure, disables repeated submission in flight, and appends and announces the saved server row. Amount stays a string. |
 | 12. Frontend testing | FT-01 | Test rendering and interactions | FE-03 | Vitest and React Testing Library tests | Cover columns, statuses, modal interactions, submission payload, loading, errors, and successful creation. Verify failure preserves input and repeat submission is blocked. |
@@ -24,9 +24,9 @@ Begin after explicit approval of the planning documents. Every unchecked row bel
 
 ## Completion checklist
 
-- [ ] INIT-01
-- [ ] BE-01
-- [ ] BE-02
+- [x] INIT-01
+- [x] BE-01
+- [x] BE-02
 - [ ] CSV-01
 - [ ] CSV-02
 - [ ] BE-03
@@ -34,7 +34,7 @@ Begin after explicit approval of the planning documents. Every unchecked row bel
 - [ ] API-02
 - [ ] BT-01
 - [ ] BT-02
-- [ ] FE-01
+- [x] FE-01
 - [ ] FE-02
 - [ ] FE-03
 - [ ] FT-01

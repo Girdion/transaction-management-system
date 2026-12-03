@@ -8,7 +8,7 @@ The design prioritizes exact decimal handling, safe concurrent file access withi
 
 ## Planned versions and compatibility
 
-These are planning selections based on published compatibility information and the earlier frontend toolchain. Resolve the dependencies and run both builds during initialization before calling them verified for this project.
+The starter builds resolved the versions below on Temurin 21.0.13.1 and Node.js 24.18.0 with npm 11.16.0.
 
 | Area | Proposed versions and rationale |
 | --- | --- |
@@ -16,9 +16,9 @@ These are planning selections based on published compatibility information and t
 | Build and persistence | Maven 3.9.12 via Maven Wrapper 3.3.4 exceeds Boot's Maven 3.6.3 minimum. Commons CSV 1.14.1 supports Java 8 and later and handles escaping and structured parsing on Java 21. [Maven releases](https://maven.apache.org/docs/history.html) · [Maven Wrapper](https://maven.apache.org/wrapper/) · [Commons CSV release notes](https://commons.apache.org/proper/commons-csv/changes.html) |
 | API documentation | springdoc-openapi 2.10.1 MVC UI starter exposes OpenAPI JSON and Swagger UI. The published matrix pairs Spring Boot 3.5 with springdoc 2.8 through 2.10. [springdoc compatibility](https://springdoc.org/v2/faq.html) |
 | Frontend | Node.js 24 LTS with npm, React and React DOM 19.3.1, TypeScript 5.9.3, Vite 8.4.1, React Vite plugin 6.3.1, and Tailwind CSS and its Vite plugin 4.3.5. React hooks and native Fetch cover state and HTTP. Pin packages and commit the npm lockfile. [Vite runtime requirements](https://vite.dev/guide/) · [Tailwind Vite integration](https://tailwindcss.com/docs/installation/using-vite) |
-| Frontend tests | Vitest 4.1.0 supports Vite 8. React Testing Library 16.3.0 with DOM Testing Library 10.4.1 and jsdom 27.0.1 supports DOM-based tests on Node 24. [Vitest 4.1](https://vitest.dev/blog/vitest-4-1) · [React Testing Library package](https://github.com/testing-library/react-testing-library/blob/v16.3.0/package.json) · [jsdom package](https://github.com/jsdom/jsdom/blob/27.0.1/package.json) |
+| Frontend tests | Vitest 4.1.12 supports Vite 8 and incorporates the fixes identified by npm audit during scaffold verification. React Testing Library 16.3.0 with DOM Testing Library 10.4.1 and jsdom 27.0.1 supports DOM-based tests on Node 24. [Vitest 4.1](https://vitest.dev/blog/vitest-4-1) · [React Testing Library package](https://github.com/testing-library/react-testing-library/blob/v16.3.0/package.json) · [jsdom package](https://github.com/jsdom/jsdom/blob/27.0.1/package.json) |
 
-The Boot 3.5.16 dependency list includes Spring Framework 6.2.19, Jackson Databind 2.21.4, Hibernate Validator 8.0.3.Final, JUnit Jupiter 5.12.2, Mockito 5.17.0, SLF4J 2.0.18, and Logback 1.5.34. Record the resolved versions and any adjustments during initialization. [Boot managed coordinates](https://docs.spring.io/spring-boot/3.5/appendix/dependency-versions/coordinates.html) Use Git and GitHub for review and submission.
+The Boot 3.5.16 dependency list includes Spring Framework 6.2.19, Jackson Databind 2.21.4, Hibernate Validator 8.0.3.Final, JUnit Jupiter 5.12.2, Mockito 5.17.0, SLF4J 2.0.18, and Logback 1.5.34. These versions were resolved during initialization. [Boot managed coordinates](https://docs.spring.io/spring-boot/3.5/appendix/dependency-versions/coordinates.html) Use Git and GitHub for review and submission.
 
 ## Backend responsibilities
 

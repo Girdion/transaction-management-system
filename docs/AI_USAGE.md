@@ -14,10 +14,12 @@ Codex proposed decimal strings on the wire, exact Java money and date types, str
 
 The developer reviews the assumptions, chooses which suggestions to adopt, and checks that all submitted code can be explained. Check AI-generated changes against the assessment, inspect diffs, verify framework behavior against primary documentation, and run targeted tests before accepting changes.
 
-## Implementation log template
+## Implementation log
 
 | Date | Tool | Task or files | Assistance used | Developer edits or decisions | Verification and result |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-02 | OpenAI Codex | Backend and frontend scaffolding | Set up Spring Boot MVC, Maven Wrapper, React, Vite, Tailwind, the development proxy, and test tooling. Applied the Vitest patch identified by npm audit. | Developer authorized scaffolding both projects. | Codex verified both builds, local HTTP responses, Swagger UI, and proxy forwarding. A temporary Vitest and React Testing Library smoke test passed. |
+| 2026-12-03 | OpenAI Codex | Domain models and DTOs (BE-02) | Added Java records for the domain and HTTP contracts, plus explicit status labels. | Developer requested BE-02. | Maven verify passed on Java 21. A temporary Jackson check confirmed field names, decimal strings, status labels, and optional field errors. |
 | | | | | | |
 
 ## Testing AI-generated code
