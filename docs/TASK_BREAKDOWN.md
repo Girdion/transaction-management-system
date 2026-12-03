@@ -27,9 +27,9 @@ Begin after explicit approval of the planning documents. Every unchecked row bel
 - [x] INIT-01
 - [x] BE-01
 - [x] BE-02
-- [ ] CSV-01
-- [ ] CSV-02
-- [ ] BE-03
+- [x] CSV-01
+- [x] CSV-02
+- [x] BE-03
 - [ ] API-01
 - [ ] API-02
 - [ ] BT-01

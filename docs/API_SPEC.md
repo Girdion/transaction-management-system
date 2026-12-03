@@ -6,6 +6,10 @@ The backend defaults to `http://localhost:8080`. Override the port with Spring B
 
 The planned OpenAPI document is at `/v3/api-docs` and Swagger UI at `/swagger-ui.html` on the backend. The POST schema lists only the four accepted fields, with a string amount, and the response schema enumerates the three status labels.
 
+## GET /health
+
+This optional local startup check returns HTTP 200 with `{"status":"UP"}` when Spring Boot is serving requests. It checks application liveness only.
+
 ## GET /transactions
 
 Return all rows in CSV order. There are no query parameters. A header-only file returns `[]`.

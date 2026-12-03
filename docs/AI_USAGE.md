@@ -20,6 +20,9 @@ The developer reviews the assumptions, chooses which suggestions to adopt, and c
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-02 | OpenAI Codex | Backend and frontend scaffolding | Set up Spring Boot MVC, Maven Wrapper, React, Vite, Tailwind, the development proxy, and test tooling. Applied the Vitest patch identified by npm audit. | Developer authorized scaffolding both projects. | Codex verified both builds, local HTTP responses, Swagger UI, and proxy forwarding. A temporary Vitest and React Testing Library smoke test passed. |
 | 2026-12-03 | OpenAI Codex | Domain models and DTOs (BE-02) | Added Java records for the domain and HTTP contracts, plus explicit status labels. | Developer requested BE-02. | Maven verify passed on Java 21. A temporary Jackson check confirmed field names, decimal strings, status labels, and optional field errors. |
+| 2026-12-03 | OpenAI Codex | CSV reader and initialization (CSV-01) | Added the CSV repository, configurable path, bundled sample, and storage error reporting. | Developer authorized CSV-01. | Maven verify and a temporary Spring smoke check passed for seeding, restart preservation, quoted fields, decimal formatting, empty data, and invalid or missing CSV. |
+| 2026-12-03 | OpenAI Codex | Atomic CSV writes (CSV-02) | Added repository saves that validate and copy existing rows before atomically replacing the CSV under the shared lock. | Developer authorized CSV-02. | Maven verify and a temporary smoke check passed for concurrent reads and writes, row preservation, failed replacement, and temporary-file cleanup. |
+| 2026-12-03 | OpenAI Codex | Transaction service (BE-03) | Added request validation, field-specific errors, status assignment, and DTO mapping. | Developer authorized BE-03. | Maven verify and a temporary CSV smoke check passed for creation, normalization, persistence, validation, and storage failure propagation. |
 | | | | | | |
 
 ## Testing AI-generated code

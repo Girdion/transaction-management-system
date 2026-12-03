@@ -29,7 +29,7 @@ cd backend
 ./mvnw spring-boot:run
 ```
 
-Use `.\mvnw.cmd spring-boot:run` in Windows PowerShell. Maven Wrapper downloads Maven 3.9.12 on the first run. The backend uses port 8080. Open [Swagger UI](http://localhost:8080/swagger-ui.html) to check startup.
+Use `.\mvnw.cmd spring-boot:run` in Windows PowerShell. Maven Wrapper downloads Maven 3.9.12 on the first run. The backend uses port 8080. Open [the health endpoint](http://localhost:8080/health) to check startup. It returns HTTP 200 with `{"status":"UP"}`. [Swagger UI](http://localhost:8080/swagger-ui.html) lists the available endpoints.
 
 In a second terminal, start Vite from the repository root:
 
@@ -41,4 +41,6 @@ npm run dev
 
 Open the local URL printed by Vite. Press Ctrl+C to stop either server.
 
-From `backend/`, run `./mvnw verify` to build the backend. From `frontend/`, run `npm run build` to type-check and build the frontend. The starter page displays the project title. The [implementation plan](docs/TASK_BREAKDOWN.md) covers the upcoming transaction endpoints, CSV storage, and dashboard.
+From `backend/`, run `./mvnw verify` to build the backend. From `frontend/`, run `npm run build` to type-check and build the frontend. The starter page displays the project title. The [implementation plan](docs/TASK_BREAKDOWN.md) covers the upcoming transaction endpoints, CSV writes, and dashboard.
+
+Spring Boot seeds the 12 sample transactions into `backend/data/transactions.csv` on first startup when run from `backend/`. To use a different file, set `TRANSACTIONS_CSV_PATH` before starting the backend. An existing file is preserved on restart.
