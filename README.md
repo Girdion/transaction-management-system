@@ -41,6 +41,6 @@ npm run dev
 
 Open the local URL printed by Vite. Press Ctrl+C to stop either server.
 
-From `backend/`, run `./mvnw verify` to build the backend. From `frontend/`, run `npm run build` to type-check and build the frontend. The starter page displays the project title. The [implementation plan](docs/TASK_BREAKDOWN.md) covers the upcoming transaction endpoints, CSV writes, and dashboard.
+From `backend/`, run `./mvnw verify` to build the backend. From `frontend/`, run `npm run build` to type-check and build the frontend. The starter page displays the project title. Try `GET /transactions` and `POST /transactions` in Swagger UI. See the [API specification](docs/API_SPEC.md) for example requests and error responses. The [implementation plan](docs/TASK_BREAKDOWN.md) tracks the remaining dashboard and testing work.
 
 Spring Boot seeds the 12 sample transactions into `backend/data/transactions.csv` on first startup when run from `backend/`. To use a different file, set `TRANSACTIONS_CSV_PATH` before starting the backend. An existing file is preserved on restart.

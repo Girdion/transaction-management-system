@@ -4,7 +4,7 @@
 
 The backend defaults to `http://localhost:8080`. Override the port with Spring Boot's `SERVER_PORT` and point Vite's proxy at that port when it changes. The frontend uses relative `/transactions` URLs via the Vite development proxy. Success and application error responses use `application/json`. POST requires `Content-Type: application/json`. JSON properties use lower camel case, with dates and amounts encoded as strings. See the [data model](DATA_MODEL.md) for field-level rules.
 
-The planned OpenAPI document is at `/v3/api-docs` and Swagger UI at `/swagger-ui.html` on the backend. The POST schema lists only the four accepted fields, with a string amount, and the response schema enumerates the three status labels.
+The OpenAPI document is at `/v3/api-docs` and Swagger UI at `/swagger-ui.html` on the backend. The POST schema lists only the four accepted fields, with a string amount, and the response schema enumerates the three status labels.
 
 ## GET /health
 
@@ -98,7 +98,7 @@ The error envelope has a stable `code`, a display-safe `message`, and optional `
 
 The development proxy keeps browser requests same-origin. If running the frontend separately without that proxy, explicitly allow the frontend origin, GET, POST, and Content-Type and support the browser's OPTIONS preflight. Direct curl requests do not require CORS.
 
-These example commands are planned checks for a running implementation. Use a disposable CSV when testing writes.
+Run these checks against the local backend. Use a disposable CSV when testing writes.
 
 ```sh
 curl -i http://localhost:8080/transactions

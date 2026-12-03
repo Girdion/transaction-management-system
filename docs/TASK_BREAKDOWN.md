@@ -30,8 +30,8 @@ Begin after explicit approval of the planning documents. Every unchecked row bel
 - [x] CSV-01
 - [x] CSV-02
 - [x] BE-03
-- [ ] API-01
-- [ ] API-02
+- [x] API-01
+- [x] API-02
 - [ ] BT-01
 - [ ] BT-02
 - [x] FE-01
