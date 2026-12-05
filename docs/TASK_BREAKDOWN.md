@@ -32,12 +32,12 @@ Begin after explicit approval of the planning documents. Every unchecked row bel
 - [x] BE-03
 - [x] API-01
 - [x] API-02
-- [ ] BT-01
-- [ ] BT-02
+- [x] BT-01
+- [x] BT-02
 - [x] FE-01
-- [ ] FE-02
-- [ ] FE-03
-- [ ] FT-01
+- [x] FE-02
+- [x] FE-03
+- [x] FT-01
 - [ ] E2E-01
 - [ ] DOC-01
 - [ ] REL-01

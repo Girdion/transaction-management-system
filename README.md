@@ -2,7 +2,7 @@
 
 A software engineering assessment project for listing and adding transactions.
 
-The planned stack is Java and Spring Boot for the API, React and TypeScript with Vite and Tailwind CSS for the frontend, and a CSV file for persistence.
+The stack is Java and Spring Boot for the API, React and TypeScript with Vite and Tailwind CSS for the frontend, and a CSV file for persistence.
 
 ## Run the starter projects
 
@@ -41,6 +41,14 @@ npm run dev
 
 Open the local URL printed by Vite. Press Ctrl+C to stop either server.
 
-From `backend/`, run `./mvnw verify` to build the backend. From `frontend/`, run `npm run build` to type-check and build the frontend. The starter page displays the project title. Try `GET /transactions` and `POST /transactions` in Swagger UI. See the [API specification](docs/API_SPEC.md) for example requests and error responses. The [implementation plan](docs/TASK_BREAKDOWN.md) tracks the remaining dashboard and testing work.
+From `backend/`, run `./mvnw verify` to build the backend. From `frontend/`, run `npm run build` to type-check and build the frontend. The dashboard lists stored transactions and lets you add one through the Add transaction form. Try `GET /transactions` and `POST /transactions` in Swagger UI. See the [API specification](docs/API_SPEC.md) for example requests and error responses. The [implementation plan](docs/TASK_BREAKDOWN.md) tracks the remaining end-to-end and submission work.
 
 Spring Boot seeds the 12 sample transactions into `backend/data/transactions.csv` on first startup when run from `backend/`. To use a different file, set `TRANSACTIONS_CSV_PATH` before starting the backend. An existing file is preserved on restart.
+
+## Backend tests
+
+From `backend/`, run `./mvnw test` (or `.\mvnw.cmd test` in Windows PowerShell). The JUnit suite uses temporary CSV files and exercises the HTTP endpoints with MockMvc. It does not require a running backend or frontend. For manual Swagger or curl checks, see the [API specification](docs/API_SPEC.md#cors-and-manual-api-checks).
+
+## Frontend tests
+
+From `frontend/`, run `npm test`. The frontend tests simulate API responses and cover loading, errors, modal behavior, and successful submission. To try the real flow, start both servers, open the local Vite URL, and add a transaction. Refresh the page to check that the saved row is still listed.

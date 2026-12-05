@@ -24,6 +24,8 @@ The developer reviews the assumptions, chooses which suggestions to adopt, and c
 | 2026-12-03 | OpenAI Codex | Atomic CSV writes (CSV-02) | Added repository saves that validate and copy existing rows before atomically replacing the CSV under the shared lock. | Developer authorized CSV-02. | Maven verify and a temporary smoke check passed for concurrent reads and writes, row preservation, failed replacement, and temporary-file cleanup. |
 | 2026-12-03 | OpenAI Codex | Transaction service (BE-03) | Added request validation, field-specific errors, status assignment, and DTO mapping. | Developer authorized BE-03. | Maven verify and a temporary CSV smoke check passed for creation, normalization, persistence, validation, and storage failure propagation. |
 | 2026-12-03 | OpenAI Codex | Transaction HTTP API and errors (API-01, API-02) | Connected GET and POST to the service and added strict JSON handling, structured error responses, and OpenAPI schemas. | Developer authorized the transaction endpoints and error handling. | Maven verify and local HTTP checks passed against a disposable CSV. |
+| 2026-12-05 | OpenAI Codex | Backend tests (BT-01, BT-02) | Added JUnit repository, service, and MockMvc tests with isolated temporary CSVs. | Developer requested continuing the roadmap. | Maven verify passed all 16 backend tests. |
+| 2026-12-05 | OpenAI Codex | Dashboard and frontend tests (FE-02, FE-03, FT-01) | Built the table and modal, connected the API, and added frontend interaction tests. | Developer requested frontend implementation. | Build and five frontend tests passed. A local proxy check listed and saved transactions against a disposable CSV. Native browser verification is pending. |
 | | | | | | |
 
 ## Testing AI-generated code

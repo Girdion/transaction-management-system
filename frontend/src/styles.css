@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+@layer base {
+  body {
+    @apply min-h-screen bg-slate-50 text-slate-900 antialiased;
+  }
+}
+
+@layer components {
+  .button {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold
+      outline-offset-2 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .button-primary {
+    @apply bg-teal-800 text-white enabled:hover:bg-teal-900;
+  }
+
+  .button-secondary {
+    @apply border border-slate-300 bg-white text-slate-700 enabled:hover:bg-slate-100;
+  }
+}
