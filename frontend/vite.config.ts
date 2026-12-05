@@ -7,7 +7,7 @@ export default defineConfig({
   test: { environment: 'jsdom' },
   server: {
     proxy: {
-      '/transactions': 'http://127.0.0.1:8080',
+      '/transactions': process.env.TRANSACTIONS_API_TARGET ?? 'http://127.0.0.1:8080',
     },
   },
 })

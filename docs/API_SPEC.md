@@ -2,7 +2,7 @@
 
 ## Contract
 
-The backend defaults to `http://localhost:8080`. Override the port with Spring Boot's `SERVER_PORT` and point Vite's proxy at that port when it changes. The frontend uses relative `/transactions` URLs via the Vite development proxy. Success and application error responses use `application/json`. POST requires `Content-Type: application/json`. JSON properties use lower camel case, with dates and amounts encoded as strings. See the [data model](DATA_MODEL.md) for field-level rules.
+The backend defaults to `http://localhost:8080`. Override the port with Spring Boot's `SERVER_PORT` and set `TRANSACTIONS_API_TARGET` to the matching backend URL before starting Vite. The frontend uses relative `/transactions` URLs via the Vite development proxy. Success and application error responses use `application/json`. POST requires `Content-Type: application/json`. JSON properties use lower camel case, with dates and amounts encoded as strings. See the [data model](DATA_MODEL.md) for field-level rules.
 
 The OpenAPI document is at `/v3/api-docs` and Swagger UI at `/swagger-ui.html` on the backend. The POST schema lists only the four accepted fields, with a string amount, and the response schema enumerates the three status labels.
 

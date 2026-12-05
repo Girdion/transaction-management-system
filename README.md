@@ -1,54 +1,108 @@
 # Transaction Management System
 
-A software engineering assessment project for listing and adding transactions.
+A take-home assessment app for listing and adding transactions. The dashboard shows the date, account number, account holder, amount, and status for each row. **Add transaction** opens a form. Spring Boot assigns Pending, Settled, or Failed and saves the new row to a CSV file.
 
-The stack is Java and Spring Boot for the API, React and TypeScript with Vite and Tailwind CSS for the frontend, and a CSV file for persistence.
+## Prerequisites
 
-## Run the starter projects
+- **JDK 21** for Spring Boot 3.5.16. Install the JDK so both `java` and `javac` are available.
+- **Node.js 24** with npm for React 19.3.1, TypeScript 5.9.3, Vite 8.4.1, and Tailwind CSS 4.3.5.
+- **Git** to clone the repository, or download and extract the repository ZIP.
+- Internet access on first setup. The included Maven Wrapper downloads Maven 3.9.12 and the backend dependencies. npm downloads the frontend dependencies from the committed lockfile.
 
-Use JDK 21 and Node.js 24 with npm. Check that your terminal is using them:
+Verify your tools in a terminal:
 
 ```sh
-java --version
-javac --version
+java -version
+javac -version
 node --version
 npm --version
 ```
 
-On macOS with multiple JDKs, select JDK 21 in the backend terminal before starting:
+On macOS with multiple JDKs, select JDK 21 before running Maven:
 
 ```sh
 export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
 export PATH="$JAVA_HOME/bin:$PATH"
 ```
 
-From the repository root, start Spring Boot:
+## Install and run
+
+Clone the repository or open the extracted project folder:
 
 ```sh
-cd backend
-./mvnw spring-boot:run
+git clone https://github.com/Girdion/transaction-management-system.git
+cd transaction-management-system
 ```
 
-Use `.\mvnw.cmd spring-boot:run` in Windows PowerShell. Maven Wrapper downloads Maven 3.9.12 on the first run. The backend uses port 8080. Open [the health endpoint](http://localhost:8080/health) to check startup. It returns HTTP 200 with `{"status":"UP"}`. [Swagger UI](http://localhost:8080/swagger-ui.html) lists the available endpoints.
+1. In the first terminal, start the backend:
 
-In a second terminal, start Vite from the repository root:
+   ```sh
+   cd backend
+   ./mvnw spring-boot:run
+   ```
 
-```sh
-cd frontend
-npm ci
-npm run dev
+   In Windows PowerShell, use `.\mvnw.cmd spring-boot:run`. Leave the terminal open. Spring Boot listens on port 8080. [Backend health check](http://localhost:8080/health)
+
+2. In a second terminal opened at the project root, install dependencies and start the frontend:
+
+   ```sh
+   cd frontend
+   npm ci
+   npm run dev
+   ```
+
+3. Open the **Local** URL printed by Vite, usually `http://localhost:5173/`. Press **Ctrl+C** in each terminal to stop its server.
+
+## Configuration
+
+| Setting | Where to set it | Default |
+| --- | --- | --- |
+| `TRANSACTIONS_CSV_PATH` | Backend environment | `data/transactions.csv` relative to the backend working directory |
+| `SERVER_PORT` | Backend environment | `8080` |
+| `TRANSACTIONS_API_TARGET` | Frontend environment | `http://127.0.0.1:8080` |
+
+On the first start, Spring Boot creates the working CSV from the bundled 12 sample rows if the file is missing. When started from `backend/`, the working file is `backend/data/transactions.csv`. Existing files survive restarts. For a fresh test dataset, point `TRANSACTIONS_CSV_PATH` at a new file path. Browser requests go through Vite’s proxy.
+
+If port 8080 is occupied, set `SERVER_PORT=8081` in the backend terminal and `TRANSACTIONS_API_TARGET=http://127.0.0.1:8081` in the frontend terminal before starting the servers. On macOS/Linux, use `export NAME=value`. In PowerShell, use `$env:NAME = "value"`. If Vite chooses another port, use the URL it prints.
+
+## API
+
+| Endpoint | Successful response |
+| --- | --- |
+| `GET /health` | **200** with `{"status":"UP"}` |
+| `GET /transactions` | **200** with all stored transactions in CSV order |
+| `POST /transactions` | **201** with the saved row and its assigned status |
+
+In Swagger UI, expand an endpoint, choose **Try it out**, and select **Execute**. For POST, send the four fields shown below. Amounts travel as decimal strings, and account numbers stay strings to preserve leading zeros. [Swagger UI](http://localhost:8080/swagger-ui.html) · [API requests, responses, errors, and curl examples](docs/API_SPEC.md)
+
+```json
+{
+  "transactionDate": "2025-03-11",
+  "accountNumber": "0042-5678-9012",
+  "accountHolderName": "Alex Rivera",
+  "amount": "125.50"
+}
 ```
 
-Open the local URL printed by Vite. Press Ctrl+C to stop either server.
+## Testing
 
-From `backend/`, run `./mvnw verify` to build the backend. From `frontend/`, run `npm run build` to type-check and build the frontend. The dashboard lists stored transactions and lets you add one through the Add transaction form. Try `GET /transactions` and `POST /transactions` in Swagger UI. See the [API specification](docs/API_SPEC.md) for example requests and error responses. The [implementation plan](docs/TASK_BREAKDOWN.md) tracks the remaining end-to-end and submission work.
+Run the automated tests and builds:
 
-Spring Boot seeds the 12 sample transactions into `backend/data/transactions.csv` on first startup when run from `backend/`. To use a different file, set `TRANSACTIONS_CSV_PATH` before starting the backend. An existing file is preserved on restart.
+| From | Tests | Build |
+| --- | --- | --- |
+| `backend/` | `./mvnw test` | `./mvnw verify` |
+| `frontend/` | `npm test` | `npm run build` |
 
-## Backend tests
+Use `.\mvnw.cmd` in place of `./mvnw` on Windows PowerShell. The backend tests use temporary CSV files. The frontend tests simulate API responses, so both suites can run without starting the servers.
 
-From `backend/`, run `./mvnw test` (or `.\mvnw.cmd test` in Windows PowerShell). The JUnit suite uses temporary CSV files and exercises the HTTP endpoints with MockMvc. It does not require a running backend or frontend. For manual Swagger or curl checks, see the [API specification](docs/API_SPEC.md#cors-and-manual-api-checks).
+For a manual end-to-end check, start both servers with a fresh CSV path. Confirm the page displays 12 sample rows, then add one transaction through the modal. Check that the new row and one of the three status labels appear. Refresh the page and restart the backend with the same CSV path. Confirm the row still appears. Use **Tab** to reach **Add transaction**, open it with **Enter**, and press **Escape** to dismiss it. On a narrow screen, the table can scroll horizontally. When there are more than ten records, scroll within the table to see later rows.
 
-## Frontend tests
+## Architecture and limits
 
-From `frontend/`, run `npm test`. The frontend tests simulate API responses and cover loading, errors, modal behavior, and successful submission. To try the real flow, start both servers, open the local Vite URL, and add a transaction. Refresh the page to check that the saved row is still listed.
+The React page uses a hook and a Fetch client to call Spring MVC. The controller delegates to the service for business rules and status assignment. The repository keeps the exact CSV header and coordinates file access with a lock and atomic replacement. Run a single backend instance per CSV file. Each save rewrites the small CSV, so the storage design suits the assessment dataset. [Architecture](docs/ARCHITECTURE.md) · [Data model](docs/DATA_MODEL.md)
+
+If the table cannot load, check the health endpoint and the Vite proxy target. If storage fails, confirm the CSV directory is writable and the file has the required header and valid rows. For an occupied port, use the overrides above.
+
+## AI usage
+
+OpenAI Codex assisted with planning, implementation, tests, and documentation. The [AI usage log](docs/AI_USAGE.md) records the changes and verification performed.

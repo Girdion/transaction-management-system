@@ -38,9 +38,16 @@ Begin after explicit approval of the planning documents. Every unchecked row bel
 - [x] FE-02
 - [x] FE-03
 - [x] FT-01
-- [ ] E2E-01
-- [ ] DOC-01
-- [ ] REL-01
+- [x] E2E-01
+- [x] DOC-01
+- [x] REL-01
+
+## Final verification record
+
+- Clean source copy on Java 21 and Node.js 24. Maven verify passed 16 backend tests. npm ci, five frontend tests, and the frontend production build passed.
+- Vite and Spring Boot served the app from the clean copy. A fresh CSV matched all 12 bundled sample rows and the required header. Creating a row through the proxy returned 201 and a valid status. Invalid input returned 400. The row was still present after a backend restart.
+- An isolated Chromium test verified all 12 sample rows, both table scroll directions at a 390 px viewport, sticky headers, keyboard focus and Escape, validation feedback, and successful form submission. The saved row appeared after a browser refresh and again after restarting Spring Boot with the same CSV.
+- The tracked files exclude generated CSV data, editor settings, and build output. Final publication remains pending.
 
 ## Optional enhancements
 
